@@ -12,6 +12,7 @@ public class CarryMove : MonoBehaviour
     private float rayDistance = 2f;
     private GameObject grabObj;
     RaycastHit hit;
+    [SerializeField]Player player;
 
     void Start()
     {
@@ -55,11 +56,11 @@ public class CarryMove : MonoBehaviour
         }
         if (Keyboard.current.eKey.isPressed)
         {
-            grabObj.transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+            player.transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
         }
         if (Keyboard.current.qKey.isPressed)
         {
-            grabObj.transform.Rotate(Vector3.down * rotateSpeed * Time.deltaTime);
+            player.transform.Rotate(Vector3.down * rotateSpeed * Time.deltaTime);
         }
     }
 }
