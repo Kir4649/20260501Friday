@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Wall : MonoBehaviour
 {
@@ -19,5 +20,12 @@ public class Wall : MonoBehaviour
 
         // プレイヤー方向へ動く（Zマイナス方向）
         transform.Translate(Vector3.forward * moveSpeed * Time.deltaTime, Space.World);
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Player")
+        {
+            SceneManager.LoadScene("GameEnd");
+        }
     }
 }

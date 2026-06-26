@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class StartBottn : MonoBehaviour
@@ -12,9 +13,11 @@ public class StartBottn : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown("space"))
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             SceneManager.LoadScene("Week1");
         }
     }
+
+  
 }
